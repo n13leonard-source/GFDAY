@@ -119,7 +119,6 @@
       100% { opacity: 1; transform: translateY(0); }
     }
 
-    /* Larger and more visible floating heart blobs */
     .background-blobs {
       position: absolute;
       width: 100%;
@@ -158,7 +157,6 @@
       100% { transform: translateY(0px) scale(1); }
     }
 
-    /* Audio styling */
     audio {
       position: absolute;
       top: 10px;
@@ -181,7 +179,7 @@
   <div class="hearts" id="hearts"></div>
 
   <!-- Audio Player -->
-  <audio controls autoplay loop>
+  <audio id="bg-music" autoplay loop>
     <source src="your-song.mp3" type="audio/mpeg">
     Your browser does not support the audio element.
   </audio>
@@ -219,6 +217,20 @@
     }
 
     setInterval(createHeart, 300);
+
+    // Force autoplay (even if blocked initially)
+    window.addEventListener('DOMContentLoaded', () => {
+      const audio = document.getElementById('bg-music');
+      audio.play().catch(() => {
+        const unlock = () => {
+          audio.play();
+          document.removeEventListener('click', unlock);
+          document.removeEventListener('touchstart', unlock);
+        };
+        document.addEventListener('click', unlock);
+        document.addEventListener('touchstart', unlock);
+      });
+    });
   </script>
 </body>
 </html>
